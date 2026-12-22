@@ -1,0 +1,42 @@
+# Python and local tooling
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+/build/
+/dist/
+.pytest_cache/
+.coverage
+htmlcov/
+.vscode/
+.idea/
+.env
+Thumbs.db
+Desktop.ini
+
+# Local state, backups, diagnostics and exports
+EgsUeTool/
+sessions/
+backup/
+backups/
+logs/
+exports/
+journal.json
+.egs-ue-session.json
+existing-files.json
+export.json
+*.log
+*.log.*
+*.bak
+*.tmp
+*.zip
+*.zip.sha256
+
+# Launcher/engine metadata and binaries
+.egstore/
+*.item
+*.egi
+*.manifest
+*.exe
+*.dll
