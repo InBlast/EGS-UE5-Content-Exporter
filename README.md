@@ -1,5 +1,15 @@
 # UE Content Exporter · EGS UE Content Tool
 
+This tool has been written by GPT6.3 Astra to allow me to download plugins for uninstalled UE5 version, so I could, for example, download a plugin only available to UE5.6 without having to install UE5.6 first. 
+An installed UE5 version is still required for the emulation to work.
+
+## Potential security concerns
+**VirusTotal :** https://www.virustotal.com/gui/file/31fc2a74c6a5820b2ef6dde343f3a36b956102dced77b6ea9c1a85be7e0a4d3a
+The tool never asks or store EGS login credentials, everything is handled by EGS. It only temporary changes some EGS files to make it think one of the UE5 current install in another version. The emulated version will appear as installed and allow the download of older plugin versions. After restoring EGS initial state, the installed versions will be visible again.
+Restore EGS to the initial version before using it for anything else than downloading UE5 plugins, and finish all other downloads before emulating. Doing so shouldn't break EGS, but it's untested.
+
+**Below info is written by AI. I manually edited the Desktop workflow section to make it easier to understand**
+
 A Windows utility for retrieving **owned** Unreal Engine plugins and assets when the Epic Games Launcher only offers them for an engine version you do not have installed. It temporarily changes an installed engine's local registration. Epic's launcher handles login, ownership checks and downloads. The tool does not grant licenses, bundle Epic software or convert a plugin to a newer engine version.
 
 **Unofficial software. Not affiliated with or endorsed by Epic Games.** Check the applicable launcher and content terms before use. Launcher updates can change undocumented metadata formats. Compatibility with a particular launcher release is not guaranteed.
@@ -31,10 +41,10 @@ Catalog entries are not a guarantee that Epic still offers a build. Only uninsta
 
 ## Desktop workflow
 
-1. **Prepare.** Exit the launcher, including its notification-area icon. Choose the source installation and target version. Confirm the backup and wait for preparation to finish. With several installations you must explicitly choose a source.
-2. **Download.** Open the launcher, select your owned content for the emulated engine, and wait for completion. **Close launcher** asks for confirmation, requests normal shutdown, then force-closes verified launcher processes if they remain in the tray. Finish all downloads first. To avoid forcing shutdown, use Exit from the tray menu or `egs-ue.bat close` without `--force`.
-3. **Export.** Select one or more **Session downloads** with Ctrl or Shift. Search by name, AppName or version. **Pending** and **Existing installations** are read-only. Choose a folder outside all engines, metadata and tool state. Review the destination, exact size, free space and optional file list. Confirm only if you want to remove the original files and their registrations after verification.
-4. **Restore.** Restore the selected engine's metadata before using it again. Export all desired downloads first. Restoring unregisters remaining verified session downloads but leaves their actual files in the engine. It does not undo a launcher update or restore overwritten engine files.
+1. **Prepare.** Exit the EGS launcher if it is open, including its notification-area icon. Launch the GUI via run_gui.bat. Choose the source engine installation and target version to emulate. Hit Prepare emulation, confirm the backup and wait for preparation to finish (it can take up to 1mn). With several installations you must explicitly choose a source.
+2. **Download.** Open the EGS launcher (via the button on the top right), the emulated UE5 version will appear as installed. Download your owned content for the emulated engine, and wait for download completion.  Hit **Close launcher** on the top right once all downloads are finished. 
+3. **Export.** Select one or more **Session downloads** with Ctrl or Shift. **Pending** and **Existing installations** are read-only. Choose an export destination folder outside all engines, metadata and tool state. Review the destination, exact size, free space and optional file list. After export, the exported plugins will be removed from the engine plugins folder.
+4. **Restore.** After exporting all desired downloads, restore the selected engine's metadata before using EGS launcher again. Restoring unregisters remaining verified session downloads but leaves their actual files in the engine. It does not undo a launcher update or restore overwritten engine files.
 
 **Settings** controls the default destination and automatic refresh. Use F5 to refresh or Ctrl+F to search. **Activity log** shows operation stages; copy it or open the local log folder. **Session folder** opens the current backup, or the state directory if there is no active session.
 
@@ -86,24 +96,6 @@ egs-ue.bat restore
 ### Emergency manual recovery
 
 Prefer automatic Restore. If the tool cannot start, close EGS and its helpers first. Make a separate copy of current metadata and the session directory. Identify the matching session from the shared marker. Compare each file with its own journal `before` and `after` SHA-256 values using `Get-FileHash`. Restore only a verified original over its matching temporary version or a missing tracked file. The engine item goes to the recorded manifests directory, `<engine_guid>.egi` to the recorded EOSH directory, `<engine_guid>.manifest` to `<engine_root>\.egstore`, and tracked pending items to `Manifests\Pending`. Do not overwrite an unexpected hash. Reopen the tool and retry Restore for verification and session cleanup. If original backups or export copies are missing, preserve the remaining evidence and seek assistance rather than deleting registrations manually.
-
-### Reporting issues
-
-Include Windows, Python, launcher and source/target UE versions, operation stage and the exact error. **Export diagnostics** in recovery mode saves the visible activity log. Local logs rotate at 512 KiB with three older files. Review file paths, names and IDs before sharing. Never upload the session directory, launcher databases, credentials or plugin content to a public issue.
-
-## Tests and release builds
-
-From a source checkout on Windows:
-
-```text
-python -B -m unittest discover -s tests -v
-python -B tools/build_portable.py
-python -B tools/check_release.py
-```
-
-Tests use disposable installations and simulated Epic operations. The release check builds the portable archive twice, verifies its checksum, builds a wheel in a temporary environment and smoke-tests installed and batch entry points. It requires `venv`, `ensurepip` and access to the setuptools build dependency. Outputs go to `dist/`. GitHub Actions runs tests and builds on Windows; tags upload artifacts, not a public release.
-
-Before publishing, review the license and launcher terms, test the actual release artifacts on a disposable Windows installation with a real owned plugin, verify restoration and unrelated registrations, and record the tested launcher/engine versions. Do not advertise untested combinations as supported.
 
 ## License
 
