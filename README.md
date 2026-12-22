@@ -5,6 +5,7 @@ An installed UE5 version is still required for the emulation to work.
 
 ## Potential security concerns
 **VirusTotal :** https://www.virustotal.com/gui/file/31fc2a74c6a5820b2ef6dde343f3a36b956102dced77b6ea9c1a85be7e0a4d3a
+
 The tool never asks or store EGS login credentials, everything is handled by EGS. It only temporary changes some EGS files to make it think one of the UE5 current install in another version. The emulated version will appear as installed and allow the download of older plugin versions. After restoring EGS initial state, the installed versions will be visible again.
 Restore EGS to the initial version before using it for anything else than downloading UE5 plugins, and finish all other downloads before emulating. Doing so shouldn't break EGS, but it's untested.
 
